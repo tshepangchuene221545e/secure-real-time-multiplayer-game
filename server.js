@@ -13,16 +13,17 @@ const fccTestingRoutes = require('./routes/fcctesting.js');
 const runner = require('./test-runner.js');
 
 const app = express();
-// Prevent MIME type sniffing
+
+// Prevent MIME sniffing
 app.use(helmet.noSniff());
 
 // Enable legacy XSS protection header
 app.use(helmet.xssFilter());
 
-// Disable browser caching
+// Prevent browser caching
 app.use(helmet.noCache());
 
-// Set the required X-Powered-By header
+// Set required X-Powered-By header
 app.use(helmet.hidePoweredBy({
     setTo: 'PHP 7.4.3'
 }));
